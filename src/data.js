@@ -15,6 +15,8 @@ export const site = {
   coords: '19.07° N, 72.87° E',
   timezone: 'Asia/Kolkata',
   email: 'mdmuhsingigani9@gmail.com',
+  phone: '+91 76878 65786', // shown as written; links use the digits
+  whatsapp: 'https://wa.me/917687865786',
   linkedin: 'https://www.linkedin.com/in/muhsin-gigani',
   github: 'https://github.com/muhsingig',
   // the live address; search data and llms.txt are built from it

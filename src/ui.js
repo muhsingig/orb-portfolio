@@ -142,14 +142,14 @@ export function initChrome() {
       try {
         await navigator.clipboard.writeText(site.email);
         copy.classList.add('is-copied');
-        copy.firstChild.textContent = 'Copied!';
+        copy.querySelector('.contactSection__btnLabel').textContent = 'Copied!';
       } catch {
         window.location.href = `mailto:${site.email}`;
         return;
       }
       setTimeout(() => {
         copy.classList.remove('is-copied');
-        copy.firstChild.textContent = 'Copy email';
+        copy.querySelector('.contactSection__btnLabel').textContent = 'Copy email';
       }, 1800);
     });
   }

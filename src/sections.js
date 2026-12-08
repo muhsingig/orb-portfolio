@@ -1,6 +1,7 @@
 import {
   site, nav, manifestLines, projects, freelance, journey, toolkit, certifications, about, contact,
 } from './data.js';
+import { icons } from './contactIcons.js';
 import { logoSVG } from './logo.js';
 
 // Small DOM helper: el('p', 'cls', 'text')
@@ -299,25 +300,35 @@ function buildContact() {
   email.textContent = site.email;
   email.href = `mailto:${site.email}`;
 
+  const tel = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
+  const phone = document.getElementById('contact-phone');
+  phone.textContent = site.phone;
+  phone.href = tel;
+
+  // pill buttons, each with the service's own mark
   const ext = document.getElementById('contact-external');
+  const badge = (icon) => `<span class="contactSection__badge" aria-hidden="true">${icons[icon]}</span>`;
   const links = [
-    { label: 'LinkedIn', url: site.linkedin, arrow: '&#8599;', external: true },
-    { label: 'Résumé', url: site.resume, arrow: '&#8595;', download: true },
+    { label: 'LinkedIn', url: site.linkedin, icon: 'linkedin', brand: 'linkedin', external: true },
+    { label: 'Email', url: `mailto:${site.email}`, icon: 'gmail', brand: 'gmail' },
+    { label: 'Call', url: tel, icon: 'phone', brand: 'phone' },
+    { label: 'WhatsApp', url: site.whatsapp, icon: 'whatsapp', brand: 'whatsapp', external: true },
+    { label: 'Résumé', url: site.resume, icon: 'download', brand: 'plain', download: true },
   ];
-  links.forEach(({ label, url, arrow, external, download }) => {
-    const a = el('a', 'contactSection__externalLink');
+  links.forEach(({ label, url, icon, brand, external, download }) => {
+    const a = el('a', `contactSection__externalLink contactSection__externalLink--${brand}`);
     a.href = url;
     if (external) { a.target = '_blank'; a.rel = 'noreferrer'; }
     if (download) a.setAttribute('download', '');
-    a.dataset.cursor = download ? 'Save' : 'Visit';
-    a.innerHTML = `${label}<span class="contactSection__externalArrow">${arrow}</span>`;
+    a.dataset.cursor = download ? 'Save' : 'Open';
+    a.innerHTML = `${badge(icon)}<span class="contactSection__btnLabel">${label}</span>`;
     ext.appendChild(a);
   });
-  const copy = el('button', 'contactSection__externalLink contactSection__copy');
+  const copy = el('button', 'contactSection__externalLink contactSection__externalLink--plain contactSection__copy');
   copy.type = 'button';
   copy.id = 'copy-email';
   copy.dataset.cursor = 'Copy';
-  copy.innerHTML = 'Copy email<span class="contactSection__externalArrow">&#10697;</span>';
+  copy.innerHTML = `${badge('copy')}<span class="contactSection__btnLabel">Copy email</span>`;
   ext.appendChild(copy);
 
   buildContactForm();

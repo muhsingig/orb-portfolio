@@ -39,6 +39,7 @@ function jsonLd() {
       },
       description,
       email: `mailto:${site.email}`,
+      telephone: site.phone.replace(/\s+/g, ''),
       address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
       alumniOf: school && { '@type': 'CollegeOrUniversity', name: school.org },
       knowsAbout: [
@@ -139,7 +140,7 @@ function noscript() {
         <h2>Certificates</h2>
         <ul>${certifications.items.map((c) => `<li>${esc(c.name)}, ${esc(c.issuer)}${c.date ? ` (${esc(c.date)})` : ''}</li>`).join('')}</ul>
         <h2>Contact</h2>
-        <p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · <a href="${esc(site.linkedin)}">LinkedIn</a> · <a href="${esc(site.resume)}">Résumé (PDF)</a></p>
+        <p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · <a href="tel:${esc(site.phone.replace(/\s+/g, ''))}">${esc(site.phone)}</a> · <a href="${esc(site.linkedin)}">LinkedIn</a> · <a href="${esc(site.resume)}">Résumé (PDF)</a></p>
       </main>
     </noscript>`;
 }
@@ -189,6 +190,7 @@ ${tools.length ? `\n## Skills\n\n${[...new Set(tools)].join(', ')}\n` : ''}
 ## Contact
 
 - Email: ${site.email}
+- Phone / WhatsApp: ${site.phone}
 - LinkedIn: ${site.linkedin}
 - Résumé (PDF): ${abs(site.resume)}
 - Contact form: ${URL_}/#contact
