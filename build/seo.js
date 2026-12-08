@@ -190,7 +190,7 @@ ${tools.length ? `\n## Skills\n\n${[...new Set(tools)].join(', ')}\n` : ''}
 ## Contact
 
 - Email: ${site.email}
-- Phone / WhatsApp: ${site.phone}
+- Phone: ${site.phone}
 - LinkedIn: ${site.linkedin}
 - Résumé (PDF): ${abs(site.resume)}
 - Contact form: ${URL_}/#contact

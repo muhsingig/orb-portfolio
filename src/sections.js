@@ -312,7 +312,6 @@ function buildContact() {
     { label: 'LinkedIn', url: site.linkedin, icon: 'linkedin', brand: 'linkedin', external: true },
     { label: 'Email', url: `mailto:${site.email}`, icon: 'gmail', brand: 'gmail' },
     { label: 'Call', url: tel, icon: 'phone', brand: 'phone' },
-    { label: 'WhatsApp', url: site.whatsapp, icon: 'whatsapp', brand: 'whatsapp', external: true },
     { label: 'Résumé', url: site.resume, icon: 'download', brand: 'plain', download: true },
   ];
   links.forEach(({ label, url, icon, brand, external, download }) => {

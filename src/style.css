@@ -2844,7 +2844,6 @@ body.has-cursor button { cursor: none; }
 .contactSection__externalLink--linkedin { --badge-bg: #0a66c2; --ring: #3b8ee6; }
 .contactSection__externalLink--gmail { --badge-bg: #fff; --badge-fg: #ea4335; --ring: #ea4335; }
 .contactSection__externalLink--phone { --badge-bg: linear-gradient(135deg, var(--pink), var(--violet-deep)); --ring: var(--pink-hot); }
-.contactSection__externalLink--whatsapp { --badge-bg: #25d366; --ring: #25d366; }
 .contactSection__badge {
   display: grid;
   place-items: center;

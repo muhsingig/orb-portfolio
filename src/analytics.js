@@ -14,7 +14,6 @@
 //   resume_download   résumé downloaded           { from }
 //   email_click       mailto link clicked         { from }
 //   phone_click       Call button / number        { from }
-//   whatsapp_click    WhatsApp button             { from }
 //   live_site_click   a project's live site       { site, from }
 //   outbound_click    any other external link     { site, from }
 //   case_study_open   project overlay opened      { project, list }
@@ -73,7 +72,6 @@ function onClick(e) {
   if (href === site.resume) return track('resume_download', { from });
   if (href.startsWith('mailto:')) return track('email_click', { from });
   if (href.startsWith('tel:')) return track('phone_click', { from });
-  if (/^https:\/\/wa\.me\//.test(href)) return track('whatsapp_click', { from });
   let url;
   try { url = new URL(a.href); } catch { return; }
   if (url.origin === location.origin || !/^https?:$/.test(url.protocol)) return;
